@@ -80,6 +80,12 @@ export async function loginWithGoogle() {
     ];
     if (err && redirectCodes.includes(err.code)) {
       await signInWithRedirect(auth, provider);
+    } else if (err && err.code === 'auth/unauthorized-domain') {
+      console.error(err);
+      toast(
+        `Dominio no autorizado en Firebase (${window.location.hostname}). Agregalo en Firebase Console → Authentication → Authorized domains.`,
+        8000,
+      );
     } else if (err && err.code !== 'auth/popup-closed-by-user') {
       console.error(err);
       toast(`No se pudo iniciar sesión (${err?.code || 'error'}).`, 5500);
